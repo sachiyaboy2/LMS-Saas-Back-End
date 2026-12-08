@@ -1,0 +1,39 @@
+{
+  "name": "@zavlea/server",
+  "version": "3.0.1",
+  "private": true,
+  "type": "module",
+  "description": "ZAVLEA V3 - multi-tenant LMS API",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env src/index.js",
+    "start": "node --env-file-if-exists=.env src/index.js",
+    "db": "node --env-file-if-exists=.env scripts/db.js",
+    "seed": "node --env-file-if-exists=.env seed.js",
+    "migrate": "node --env-file-if-exists=.env migrate.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "check": "node scripts/check.js",
+    "build": "node scripts/build.js",
+    "check:storage": "node --env-file-if-exists=.env scripts/check-storage.js"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0",
+    "bcrypt": "^6.0.0",
+    "connect-mongo": "^5.1.0",
+    "express": "^5.1.0",
+    "express-rate-limit": "^7.5.0",
+    "express-session": "^1.18.1",
+    "helmet": "^8.1.0",
+    "mongoose": "^8.15.0",
+    "multer": "^2.0.2",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "mongodb-memory-server": "^10.1.4",
+    "supertest": "^7.1.1",
+    "vitest": "^2.1.0"
+  }
+}
